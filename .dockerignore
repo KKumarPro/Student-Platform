@@ -1,0 +1,13 @@
+# Never copy these into the image.
+.git
+.gitignore
+node_modules
+.data
+.env
+.env.*
+npm-debug.log*
+Dockerfile
+.dockerignore
+docs
+test
+*.md

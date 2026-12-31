@@ -1,0 +1,35 @@
+# Fly.io configuration for the Ami-Bridge school platform backend.
+#
+# Always-on: min_machines_running = 1 and auto_stop_machines = false, so the
+# machine never sleeps (unlike Render's free tier). One small shared machine.
+#
+# Secrets (DATABASE_URL, APP_SECRET) are NOT here — set them with
+#   fly secrets set ...
+# See docs/DEPLOY.md.
+
+app = "ami-bridge-school"   # change to the app name you create with `fly launch`
+primary_region = "sin"       # Singapore, to sit next to the Neon database
+
+[build]
+
+[env]
+  NODE_ENV = "production"
+  PORT = "8080"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "15s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
